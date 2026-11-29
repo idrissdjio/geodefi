@@ -23,7 +23,7 @@ button:hover{background:#17668c}button:active{transform:scale(.97)}button:disabl
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .primary{background:var(--red);color:#fff}.primary:hover{background:#f04f4f}
 header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px max(3vw,16px);background:var(--deep);border-bottom:4px solid var(--red)}
-header h1{font-size:clamp(26px,3.4vw,40px)}header h1 span{color:var(--red)}
+header h1,header .leaf{cursor:pointer;font-size:clamp(26px,3.4vw,40px)}header h1 span{color:var(--red)}
 .leaf{width:34px;height:34px;flex:none}
 header .sp{flex:1}
 .chip{background:var(--sea2);border-radius:99px;padding:6px 14px;font-weight:800;font-size:15px;white-space:nowrap}
@@ -150,7 +150,20 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 28px}
 .cats{display:grid;gap:12px;margin:14px 0}
 .cat{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:2px;text-align:left;padding:14px 16px;border-radius:18px;background:var(--card);border:3px solid transparent}
 .cat .cl{grid-row:1/3;width:54px;height:54px;border-radius:14px;color:#fff;font:800 30px "Baloo 2",sans-serif;display:grid;place-items:center;background:var(--red)}
-.cat[data-cat=B] .cl{background:#f28c28}.cat[data-cat=C] .cl{background:#2a9dd6}
+.cat[data-cat=B] .cl{background:#f28c28}.cat[data-cat=F] .cl{background:#e0569b}
+.concepts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.concepts div{border:2px solid;border-radius:14px;padding:8px 10px;background:var(--sea)}
+.concepts b{display:block;font:800 16px Nunito;line-height:1.2}.concepts small{color:var(--mut);font-size:13px;font-weight:600;line-height:1.3;display:block}
+.missions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.mission{text-align:left;display:flex;flex-direction:column;padding:10px 12px;line-height:1.2;min-height:64px}
+.mission b{font-size:16px}.mission small{color:var(--mut);font-weight:600;font-size:13px;margin-top:3px}
+.brief{background:#7b5cd61f;border-left:5px solid #7b5cd6;border-radius:10px;padding:8px 12px;margin:6px 0 8px}
+.brief b{font:800 18px "Baloo 2",sans-serif}.brief p{margin:2px 0 0;font-size:15px}
+.fstep{font-size:13px;font-weight:700}.fm{font-size:14px;margin:2px 0}
+.cq{font-style:italic;color:var(--mut);font-size:14px;margin:2px 0 4px}
+.fq{background:var(--sea);border-radius:12px;padding:10px 14px;font-weight:700;font-size:17px}
+.freport ul{list-style:none;padding:0;margin:6px 0}.freport li{margin:6px 0;font-size:15px}
+@media(max-width:520px){.concepts,.missions{grid-template-columns:minmax(0,1fr)}}.cat[data-cat=C] .cl{background:#2a9dd6}
 .cat b{font:800 22px "Baloo 2",sans-serif;line-height:1.1}
 .cat small{color:var(--mut);font-weight:600;font-size:15px;line-height:1.35}
 .cat:hover{border-color:var(--gold);background:#17668c}
@@ -171,7 +184,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 28px}
 #wmap .arrow{stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;pointer-events:none}
 #wmap .dot{fill:var(--deep);stroke:var(--gold);stroke-width:1.5;pointer-events:none}
 .cat[data-cat=D] .cl{background:#35a070}
-.cat[data-cat=E] .cl{background:#8e5bd6}
+.cat[data-cat=E] .cl{background:#7b5cd6}
 .tl{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px;border-left:4px solid #8e5bd6;padding-left:12px}
 .tl li button{width:100%;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:center;padding:10px 12px}
 .tl .mo{grid-row:1/3;background:#c9b3f2;color:#2a1250;border-radius:10px;padding:4px 8px;font-size:13px;font-weight:800;text-align:center;min-width:76px}
@@ -189,7 +202,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
 <body>
 <header>
   <svg class="leaf" viewBox="0 0 100 100" aria-hidden="true"><path fill="#e23d3d" d="M50 4l9 17 10-5-3 24 14-15 4 9 14-3-5 16 7 4-27 22 3 10-25-4v21h-2V79l-25 4 3-10L-1 51l7-4-5-16 14 3 4-9 14 15-3-24 10 5z"/></svg>
-  <h1>Geo<span>Defi</span></h1>
+  <h1 id="logo" role="button" tabindex="0" title="Accueil">Geo<span>Defi</span></h1>
   <div class="sp"></div>
   <div class="lvl" id="lvl" role="group" aria-label="Niveau"></div>
   <div class="chip" id="progress">Choisis un mode de jeu</div>
@@ -217,19 +230,21 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
   <summary>Guide de l'enseignant(e)</summary>
   <div class="gbody">
     <section>
-      <h3>Trois catégories de jeux</h3>
+      <h3>Six catégories de jeux</h3>
       <ul>
         <li><b>A · La carte du Canada :</b> situer les provinces et territoires, capitales, symboles (Explorer, Où suis-je?, Capitales, Détective, Symboles, Défi mixte). Indices chaud/froid, flèche et distance après chaque erreur.</li>
         <li><b>B · Zoom sur une province :</b> on entre dans une province (carte agrandie avec ses villes et ses voisins). Fiche « Découvrir », puis questions sur la capitale et les grandes villes (à cliquer sur la carte), la population, la densité, les ressources, les langues, la communauté francophone et les régions physiques. Le « Tour du Canada » pose ces questions sur toutes les régions.</li>
         <li><b>C · Quiz éclair :</b> questions au hasard sur l'ensemble du Canada : comparer deux régions (population, superficie, densité, entrée dans le Canada), vrai ou faux, villes, ressources, langues, symboles, climat, végétation, plans d'eau, risques naturels, énergie et développement humain.</li>
-        <li><b>E · Le savais-tu? 2026 :</b> les faits géographiques de l'année 2026 (séismes, éruption, El Niño, records de chaleur, feux de forêt, saison des ouragans, recensement et population du Canada, Jeux d'hiver, Coupe du monde, COP31), en quiz ou en ligne du temps, chacun avec sa source.</li>
         <li><b>D · Le monde :</b> carte du monde et culture générale : continents et océans, cartographie (légende, échelle, latitude), capitales, population, développement humain (IDH), PIB par habitant, ressources, climats, fleuves et reliefs, risques naturels, énergie et environnement. Un mode « Explorer » colore la carte selon l'IDH ou le PIB par habitant.</li>
+        <li><b>E · Missions géographiques :</b> 10 problèmes réels du territoire canadien (évacuation de Yellowknife, fonte de l'Arctique, crues de la rivière des Outaouais, prix des aliments au Nunavut, inondations de la vallée du Fraser, moratoire sur la morue, Voie maritime du Saint-Laurent, électricité de l'Ontario, Cercle de feu, Ceinture de verdure). Chaque mission commence par un repérage sur la carte, puis une étape par concept de la pensée géographique (importance spatiale, constantes et tendances, interrelations, perspective géographique). Un rapport de mission propose une question de discussion et les sources. Le mode « Reconnais le concept » fait associer des questions géographiques au bon concept.</li>
+        <li><b>F · Le savais-tu? 2026 :</b> les faits géographiques de l'année 2026 (séismes, éruption, El Niño, records de chaleur, feux de forêt, saison des ouragans, recensement et population du Canada, Jeux d'hiver, Coupe du monde, COP31), en quiz ou en ligne du temps, chacun avec sa source.</li>
       </ul>
       <p><b>Thèmes couverts :</b> cartographie, géographie politique, relief, hydrographie, climat, végétation, ressources naturelles, population, établissements humains, activités économiques, risques naturels, environnement, développement humain et énergie. Le mode « Thèmes » de la catégorie A les fait situer sur la carte du Canada.</p>
     </section>
     <section>
       <h3>Liens au curriculum de l'Ontario</h3>
       <ul>
+        <li><b>Les 4 concepts de la pensée géographique</b> (importance spatiale, constantes et tendances, interrelations, perspective géographique), au cœur du curriculum de géographie de l'Ontario : catégorie E, dont les missions suivent le processus d'enquête (situer, analyser, relier, considérer les points de vue, discuter).</li>
         <li><b>Études sociales, 4e année :</b> régions politiques et physiques du Canada (catégorie A, régions physiques en B).</li>
         <li><b>Géographie, 7e année :</b> milieu physique et ressources naturelles, leur utilisation et leur durabilité (ressources en B et C).</li>
         <li><b>Géographie, 8e année :</b> établissement humain et répartition de la population (villes, densité, urbanisation en B); inégalités mondiales et qualité de vie (IDH et PIB par habitant en D).</li>
@@ -256,7 +271,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
     </section>
   </div>
 </details>
-<footer>GeoDefi · Carte : Natural Earth (domaine public). Population : Recensement de 2021. Jeu gratuit, sans compte ni limite de parties.</footer>
+<footer>GeoDefi</footer>
 <div id="toast" role="status"></div>
 <canvas id="confetti"></canvas>
 
@@ -454,7 +469,7 @@ function setLevel(l){
   if(G&&!G.over&&!G.done&&G.tries===0){ ask(); toast(`${LEVELS[l].t} : la question a été adaptée.`) }
   else if(G&&!G.over) toast(`${LEVELS[l].t} : appliqué dès la prochaine question.`);
   else if(S.sel) fiche(S.sel);
-  else if(!G){ if(S.cat==="A") catA(); else if(S.cat==="C") catC(); else if(S.cat==="D") { if($("#go")) catD(); } else if(S.cat==="E") { if($("#go")) catE(); } else if(S.cat==="B") { if($("#playB")) hubB(S.bProv); else catB(); } else home(); }
+  else if(!G){ if(S.cat==="A") catA(); else if(S.cat==="C") catC(); else if(S.cat==="D") { if($("#go")) catD(); } else if(S.cat==="E") { if($("#go")) catE(); } else if(S.cat==="F") catF(); else if(S.cat==="B") { if($("#playB")) hubB(S.bProv); else catB(); } else home(); }
 }
 function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("on"),2600) }
 
@@ -543,10 +558,11 @@ function home(){
       <button class="cat" data-cat="B"><span class="cl">B</span><b>Zoom sur une province</b><small>Entre dans une province : population, ressources, langues, capitale et grandes villes.</small></button>
       <button class="cat" data-cat="C"><span class="cl">C</span><b>Quiz éclair</b><small>Des questions au hasard sur l'ensemble du Canada. Qui sera le plus rapide?</small></button>
       <button class="cat" data-cat="D"><span class="cl">D</span><b>Le monde</b><small>Culture générale : IDH, richesse, ressources, climats, fleuves, risques, énergie, sur la carte du monde.</small></button>
-      <button class="cat" data-cat="E"><span class="cl">E</span><b>Le savais-tu? 2026</b><small>Les faits géographiques de l'année : climat, séismes, feux, population, grands événements.</small></button>
+      <button class="cat" data-cat="E"><span class="cl">E</span><b>Missions géographiques</b><small>Résous de vrais problèmes du territoire canadien avec les 4 concepts de la pensée géographique.</small></button>
+      <button class="cat" data-cat="F"><span class="cl">F</span><b>Le savais-tu? 2026</b><small>Les faits géographiques de l'année : climat, séismes, feux, population, grands événements.</small></button>
     </div>
     <p class="lvlnote"><b>${LEVELS[S.level].t} (${LEVELS[S.level].s}) :</b> ${["","questions simples, plus d'essais et beaucoup d'indices.","capitales, voisins, régions physiques, ressources, langues; 3 essais.","grandes villes, population, densité, urbanisation, ressources multiples; moins d'indices."][S.level]}</p>`;
-  panel.querySelectorAll(".cat").forEach(b=>b.onclick=()=>({A:catA,B:catB,C:catC,D:catD,E:catE})[b.dataset.cat]());
+  panel.querySelectorAll(".cat").forEach(b=>b.onclick=()=>({A:catA,B:catB,C:catC,D:catD,E:catF,F:catE})[b.dataset.cat]());
 }
 const backBtn = () => `<button class="back" id="backCat">← Catégories</button>`;
 function catA(){
@@ -612,7 +628,7 @@ function drawOpts(hide){
   o.innerHTML = `
     <div class="row"><label>Équipes</label><div class="seg" id="nt">${[1,2,3,4].map(n=>`<button aria-pressed="${S.nteams===n}" data-n="${n}">${n}</button>`).join("")}</div></div>
     <div class="teams">${Array.from({length:S.nteams},(_,i)=>`<input id="team${i}" maxlength="20" aria-label="Nom de l'équipe ${i+1}" value="${esc(S.teams[i]||"Équipe "+(i+1))}" style="border-left:8px solid ${TEAMCOL[i]}">`).join("")}</div>
-    <div class="row"><label>Questions</label><div class="seg" id="nq">${[5,10,13,20].map(n=>`<button aria-pressed="${S.total===n}" data-n="${n}">${n}</button>`).join("")}</div></div>
+    ${o.dataset.noq?"":`<div class="row"><label>Questions</label><div class="seg" id="nq">`}${o.dataset.noq?"":[5,10,13,20].map(n=>`<button aria-pressed="${S.total===n}" data-n="${n}">${n}</button>`).join("")+"</div></div>"}
     <div class="row"><label>Minuteur 30 s</label><div class="seg" id="tm"><button aria-pressed="${!S.timer}" data-v="0">Non</button><button aria-pressed="${S.timer}" data-v="1">Oui</button></div></div>`;
   const keep=()=>{for(let i=0;i<S.nteams;i++){const v=$("#team"+i).value.trim();S.teams[i]=v||"Équipe "+(i+1)}};
   o.querySelectorAll("#nt button").forEach(b=>b.onclick=()=>{keep();S.nteams=+b.dataset.n;drawOpts()});
@@ -769,6 +785,8 @@ function start(mode,c){
   else if(mode==="btour"){ while(q.length<S.total) q=q.concat(shuffle(CODES)); q=q.slice(0,S.total).map(x=>({c:x,type:pick(BTYPES[S.level].filter(t=>validB(x,t))),cat:"B"})); }
   else if(mode==="quiz"){ q=Array.from({length:S.total},()=>({cat:"C"})); }
   else if(mode==="world"){ q=Array.from({length:S.total},()=>({cat:"D"})); }
+  else if(mode==="mission"){ q=MISSIONS[S.mi].steps.map((_,k)=>({cat:"F",m:S.mi,k})); }
+  else if(mode==="fconc"){ q=shuffle(CQ.map((_,i)=>i)).slice(0,Math.min(S.total,CQ.length)).map(i=>({cat:"F",cq:i})); }
   else if(mode==="e26"){ q=shuffle(E26.map((_,i)=>i)).slice(0,Math.min(S.total,E26.length)).map(i=>({cat:"E",i})); }
   else { while(q.length<S.total) q=q.concat(shuffle(CODES)); const types=["loc","cap","det","sym","theme"];
     q=q.slice(0,S.total).map((x,i)=>({c:x,type:mode==="mix"?types[i%5]:mode,cat:"A"})); if(mode==="mix") q=shuffle(q); }
@@ -779,13 +797,14 @@ function ask(){
   stopTimer(); unpaint(); clearMap(); G.done=false; G.hit=null; G.tries=0; G.missed=[]; G.picked=[]; G.order=[]; G.multi=new Set();
   const it=G.q[G.i], team=G.teams[G.turn];
   if(it.cat==="E"){ const r=buildE(it.i); it.c=r.c; G.b=r.spec; G.both=null; }
+  else if(it.cat==="F"){ const r=buildF(it); it.c=r.c; G.b=r.spec; G.both=r.both; }
   else if(it.cat==="C"||it.cat==="D"||it.type==="theme"){ const r = it.cat==="C"?buildC():it.cat==="D"?buildD():buildTheme(); it.c=r.c; G.b=r.spec; G.both=r.both; } else { G.both=null; G.b = it.cat==="B" ? buildB(it.c,it.type) : buildA(it.c,it.type); }
   if(G.b.kind!=="map"&&G.b.tries===undefined) G.b.tries=2;
-  const c=it.c, title = S.game==="bprov" ? `B · ${P[c].n}` : S.game==="btour" ? "B · Tour du Canada" : S.game==="quiz" ? "C · Quiz éclair" : S.game==="world" ? "D · Le monde" : S.game==="e26" ? "E · Le savais-tu? 2026" : `A · ${MODES[S.game].t}`;
+  const c=it.c, title = S.game==="bprov" ? `B · ${P[c].n}` : S.game==="btour" ? "B · Tour du Canada" : S.game==="quiz" ? "C · Quiz éclair" : S.game==="world" ? "D · Le monde" : S.game==="e26" ? "F · Le savais-tu? 2026" : S.game==="mission" ? `E · ${MISSIONS[S.mi].t}` : S.game==="fconc" ? "E · Reconnais le concept" : `A · ${MODES[S.game].t}`;
   $("#progress").textContent=`${title} · ${LEVELS[S.level].t} · ${G.i+1} / ${G.q.length}`;
   showWorld(it.cat==="D"||it.cat==="E"); if(it.cat==="E") wClear();
   if(it.cat==="D"){ wClear(); if(G.b.hlw&&c) wSet(c,"sel"); if(G.both) G.both.forEach(x=>wSet(x,"sel")); }
-  else if(it.cat==="B"){ setCls(c,"sel"); zoomTo(c); drawCities(c,{labels:G.b.kind!=="dots"}); } else { zoomOut(); if(G.b.hl) pathOf(c).classList.add("sel"); if(G.both) G.both.forEach(x=>pathOf(x).classList.add("sel")); }
+  else if(it.cat==="B"){ setCls(c,"sel"); zoomTo(c); drawCities(c,{labels:G.b.kind!=="dots"}); } else { zoomOut(); if(G.b.hl&&c) pathOf(c).classList.add("sel"); if(G.both) G.both.forEach(x=>pathOf(x).classList.add("sel")); }
   const body = G.b.kind==="choice" ? `<div class="choices">${G.b.opts.map((o,i)=>`<button data-a="${esc(up(String(o)))}"><kbd>${i+1}</kbd>${esc(up(String(o)))}</button>`).join("")}</div>`
     : G.b.kind==="multi" ? `<div class="choices multi">${G.b.opts.map(o=>`<button data-a="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join("")}</div><button class="gold" id="valid">Valider</button>`
     : G.b.kind==="order" ? `<div class="choices order">${G.b.opts.map(o=>`<button data-a="${esc(o)}"><kbd></kbd>${esc(o)}</button>`).join("")}</div>` : "";
@@ -871,7 +890,7 @@ function resolve(ok,timeout){
   const it=G.q[G.i], c=it.c, team=G.teams[G.turn], pts=ok?G.b.pts[Math.min(G.tries,G.b.pts.length-1)]:0;
   team.s+=pts; beep(ok?"ok":"bad"); fx.innerHTML="";
   const ans = G.b.answer;
-  if(G.b.kind==="choice"){ panel.querySelectorAll(".choices button").forEach(b=>{b.disabled=true; if(b.dataset.a===up(String(ans))) b.classList.add("ok")}); if(it.cat==="E"){ (G.b.w||[]).forEach(x=>WORLD.c[x]&&wSet(x,"ok")); } else if(it.cat==="D"){ if(c&&WORLD.c[c]) wSet(c,"ok"); } else if(it.cat!=="B") setCls(c,"ok"); }
+  if(G.b.kind==="choice"){ panel.querySelectorAll(".choices button").forEach(b=>{b.disabled=true; if(b.dataset.a===up(String(ans))) b.classList.add("ok")}); if(it.cat==="E"){ (G.b.w||[]).forEach(x=>WORLD.c[x]&&wSet(x,"ok")); } else if(it.cat==="D"){ if(c&&WORLD.c[c]) wSet(c,"ok"); } else if(it.cat!=="B"&&c&&P[c]) setCls(c,"ok"); }
   else if(G.b.kind==="wmap"){ G.missed.forEach(m=>wSet(m,"bad")); wSet(c,"ok"); }
   else if(G.b.kind==="multi"){ const s=new Set(ans); panel.querySelectorAll(".choices button").forEach(b=>{b.disabled=true; b.classList.add(s.has(b.dataset.a)?"ok":(b.getAttribute("aria-pressed")==="true"?"bad":"off"))}); $("#valid").disabled=true; }
   else if(G.b.kind==="order"){ panel.querySelectorAll(".order button").forEach(b=>{b.disabled=true; const k=ans.indexOf(b.dataset.a); b.querySelector("kbd").textContent=k+1; b.classList.add("ok")}); }
@@ -883,7 +902,7 @@ function resolve(ok,timeout){
   const lbl = G.b.accept ? G.b.alabel : G.b.kind==="wmap" ? WN(c) : G.b.kind==="map" ? A(c) : G.b.kind==="dots" ? CITIES[c][G.b.target][0] : Array.isArray(ans) ? list(G.b.kind==="multi"?ans.map(x=>String(x).toLowerCase()):ans) : up(String(ans));
   const okTxt = G.b.accept ? `En effet : ${A(G.hit||c)}!` : G.b.kind==="wmap" ? `En effet, c'est bien ${WN(c)}!` : G.b.kind==="map" ? `En effet, ${c==="NT"?"ce sont":"c'est"} bien ${A(c)}!` : `En effet : ${lbl}.`;
   const extra = !ok && G.missed.length && (G.b.kind==="map"||G.b.kind==="wmap") ? `Tu avais choisi : ${list(G.missed.map(m=>G.b.kind==="wmap"?WN(m):P[m].n))}.` : "";
-  const fact = it.cat!=="D" && it.cat!=="E" && P[c] ? `<p class="fact"><b>Le savais-tu?</b> ${esc(pick(P[c].f))}</p>` : "";
+  const fact = it.cat!=="D" && it.cat!=="E" && it.cat!=="F" && P[c] ? `<p class="fact"><b>Le savais-tu?</b> ${esc(pick(P[c].f))}</p>` : "";
   $("#res").innerHTML=`<div class="fb ${ok?"ok":"bad"}">${esc(head)}</div><div class="learn"><h4>${esc(ok?okTxt:`La bonne réponse : ${lbl}`)}</h4><p>${esc(explain(it))}</p>${extra?`<p class="mut">${esc(extra)}</p>`:""}${fact}</div>`;
   $("#tries").innerHTML="";
   panel.querySelector(".score").innerHTML=scoreRows();
@@ -902,11 +921,232 @@ function finish(){
   $("#progress").textContent="Partie terminée";
   const order = r.length>=3 ? [r[1],r[0],r[2]] : r;
   panel.innerHTML=`<h2>${r.length===1?`Mission accomplie : ${top.s} points!`:tie?"Égalité au sommet!":`Victoire pour ${esc(top.n)}!`}</h2>
-    <p class="mut">${bp?`Tu connais maintenant mieux ${esc(A(bp))}. Essaie une autre région ou le niveau suivant!`:r.length===1?"Rejoue pour battre ton score, ou essaie le niveau suivant!":"Bravo à toutes les équipes."}</p>
+    <p class="mut">${S.game==="mission"?"Mission accomplie! Voici ce que tu as appris avec les 4 concepts.":bp?`Tu connais maintenant mieux ${esc(A(bp))}. Essaie une autre région ou le niveau suivant!`:r.length===1?"Rejoue pour battre ton score, ou essaie le niveau suivant!":"Bravo à toutes les équipes."}</p>
     <div class="podium">${order.map(t=>`<div style="background:${t.col};height:${60+130*t.s/max}px"><b>${t.s}</b><small>${esc(t.n)}</small></div>`).join("")}</div>
     ${r.length>3?`<div class="score">${r.slice(3).map(t=>`<div><span><i style="background:${t.col}"></i>${esc(t.n)}</span><b>${t.s} pts</b></div>`).join("")}</div>`:""}
-    <div class="row" style="margin-top:16px"><button class="primary" id="again">Rejouer</button>${bp?`<button id="other">Autre région</button>`:""}<button id="menu">Catégories</button></div>`;
-  $("#again").onclick=()=>start(S.game,S.bProv); $("#menu").onclick=home; if(bp) $("#other").onclick=catB; confetti();
+    ${S.game==="mission"?fReport():""}
+    <div class="row" style="margin-top:16px"><button class="primary" id="again">Rejouer</button>${bp?`<button id="other">Autre région</button>`:""}${S.game==="mission"||S.game==="fconc"?`<button id="otherF">Autre mission</button>`:""}<button id="menu">Catégories</button></div>`;
+  $("#again").onclick=()=>start(S.game,S.bProv); $("#menu").onclick=home; if(bp) $("#other").onclick=catB; if($("#otherF")) $("#otherF").onclick=catF; confetti();
+}
+
+/* ---------- catégorie F : missions géographiques et 4 concepts ---------- */
+const CONC={
+  LOC:{n:"Repérage",col:"#9fd3e6",q:"Où se passe la mission?"},
+  IS:{n:"Importance spatiale",col:"#ffb3c7",q:"Pourquoi ici? Qu'est-ce qui rend ce lieu important?",d:"L'importance d'un lieu ou d'une région : sa situation, ses caractéristiques et ce qu'elles changent pour les gens et la nature."},
+  CT:{n:"Constantes et tendances",col:"#ffd27a",q:"Qu'est-ce qui se répète, ou qui change avec le temps?",d:"Les régularités dans l'espace (ce qui se répète d'un lieu à l'autre) et les changements dans le temps (ce qui augmente, diminue ou évolue)."},
+  IR:{n:"Interrelations",col:"#9fe0c0",q:"Qu'est-ce qui est relié? Quelles sont les causes et les conséquences?",d:"Les liens entre l'environnement naturel et les activités humaines, et les effets en chaîne d'un phénomène sur un autre."},
+  PG:{n:"Perspective géographique",col:"#b9c8ff",q:"Qui est touché, et comment chaque groupe voit-il la situation?",d:"Les points de vue environnementaux, économiques, sociaux et politiques des différents groupes sur un même lieu ou un même enjeu."}
+};
+const MISSIONS=[
+ {t:"Évacuer Yellowknife",th:"Risques naturels",c:["NT"],L:1,
+  intro:"Août 2023. Des feux de forêt approchent de Yellowknife, une ville d'environ 20 000 habitants. Tu fais partie de l'équipe de gestion des urgences : comprends la situation et aide à organiser l'évacuation.",
+  steps:[
+   {k:"LOC",map:["NT"],q:"Clique sur le territoire dont Yellowknife est la capitale.",e:"Yellowknife est la capitale des Territoires du Nord-Ouest, sur la rive nord du Grand lac des Esclaves."},
+   {k:"IS",q:"Pourquoi l'évacuation de Yellowknife par la route était-elle si difficile?",a:"Une seule route, la route 3, relie la ville au reste du pays",o:["La ville est sur une île sans pont","Il est interdit de rouler la nuit dans le Nord","La ville est entourée de très hautes montagnes"],
+    e:"La route 3 est la seule route qui entre et sort de Yellowknife. En août 2023, plus de 19 000 personnes sont parties par cette route vers le sud ou par des vols d'évacuation."},
+   {k:"CT",q:"Qu'avait de particulier la saison des feux de 2023 au Canada?",a:"C'est la plus grande superficie brûlée jamais enregistrée, plus du double du record précédent",o:["Il n'y a presque pas eu de feux","Les feux ont seulement touché la Colombie-Britannique","Elle était semblable à une année normale"],
+    e:"Selon Parcs Canada, plus de 17 millions d'hectares ont brûlé en 2023, l'équivalent de l'Islande et de l'Irlande réunies. Le record précédent était d'environ 7,6 millions d'hectares, en 1989."},
+   {k:"IR",q:"Quel enchaînement explique le mieux une saison de feux aussi intense?",a:"Chaleur et sécheresse, puis forêt très sèche, puis la foudre allume des feux qui se propagent vite",o:["Plus de pluie, puis des arbres plus hauts, puis plus de feux","Un froid intense, puis la glace casse les arbres, puis des feux","Moins de vent, puis la fumée reste au sol, puis de nouveaux feux"],
+    e:"La saison 2023 a été marquée par une sécheresse et une chaleur record. Au Québec, la foudre a été la principale cause des feux. La fumée a aussi voyagé jusqu'en Ontario et aux États-Unis : un problème dans une région en touche d'autres."},
+   {k:"PG",q:"Avant de choisir où loger les évacués, quelle démarche tient compte de la perspective géographique?",a:"Écouter les résidents, les communautés dénées de N'dilo et de Dettah, les pompiers et les villes d'accueil",o:["Laisser seulement les pompiers décider","Demander seulement l'avis des entreprises","Choisir une ville d'accueil au hasard"],
+    e:"L'ordre d'évacuation visait Yellowknife et les communautés autochtones voisines de N'dilo et de Dettah. Les évacués ont été accueillis surtout en Alberta, et certains au Manitoba. Chaque groupe avait des besoins différents : santé, travail, famille, culture."}],
+  disc:"Si ta ville devait être évacuée demain, par où passerais-tu? Quels groupes aurais-tu besoin d'aider en premier?",
+  src:[["Gouvernement des T.N.-O.","https://www.gov.nt.ca/fr/ordre-devacuation-mis-jour-pour-yellowknife-ndilo-dettah-et-la-route-ingraham-trail-0"],["Parcs Canada","https://parcs.canada.ca/pn-np/on/pukaskwa/info/bulletin/93"]]},
+
+ {t:"L'Arctique qui fond",th:"Climat et environnement",c:["NU"],L:1,
+  intro:"Chaque été, la glace de mer de l'Arctique fond un peu plus. Des navires pourraient bientôt traverser plus souvent le passage du Nord-Ouest, entre les îles de l'Arctique canadien. Que faut-il prévoir?",
+  steps:[
+   {k:"LOC",map:["NU"],q:"Clique sur le Nunavut, le territoire dont les îles bordent une grande partie du passage du Nord-Ouest.",e:"Le Nunavut est le plus grand territoire du Canada. Il comprend la plupart des îles de l'archipel arctique."},
+   {k:"IS",q:"Pourquoi le passage du Nord-Ouest intéresse-t-il les compagnies de navigation?",a:"C'est un raccourci entre l'océan Atlantique et l'océan Pacifique, donc entre l'Europe et l'Asie",o:["Il passe par l'équateur","Il relie les Grands Lacs au golfe du Mexique","Il est libre de glace toute l'année depuis toujours"],
+    e:"Le passage du Nord-Ouest relie l'Atlantique au Pacifique par le nord du Canada. Avec moins de glace, il devient plus facile à traverser une partie de l'été."},
+   {k:"CT",q:"Que montrent les mesures par satellite, depuis 1979, sur la glace de mer en septembre?",a:"Elle diminue d'environ 12 % par décennie",o:["Elle augmente chaque année","Elle ne change pas","Elle a complètement disparu en 1990"],
+    e:"Selon la NASA et le NSIDC, l'étendue minimale de la glace de mer arctique, en septembre, diminue d'environ 12 % par décennie depuis le début des mesures par satellite en 1979."},
+   {k:"IR",q:"Quel effet en chaîne la fonte de la glace peut-elle provoquer?",a:"Moins de glace blanche, donc l'océan sombre absorbe plus de chaleur, donc la glace fond encore plus",o:["Moins de glace, donc plus de neige, donc la planète se refroidit","La fonte fait baisser la température de l'océan","La glace qui fond se transforme en pétrole"],
+    e:"La glace blanche renvoie la lumière du Soleil, alors que l'océan sombre l'absorbe. Quand la glace fond, l'océan se réchauffe davantage, ce qui fait fondre encore plus de glace : c'est une boucle de rétroaction."},
+   {k:"PG",q:"Pour une compagnie de navigation, la glace est un obstacle. Que représente la glace de mer pour beaucoup d'Inuits?",a:"Un territoire de vie : on s'y déplace, on y chasse et on y pêche",o:["Rien d'important","Seulement un danger à éviter","Un endroit où il est interdit d'aller"],
+    e:"Le même lieu n'a pas le même sens pour tous : une route commerciale pour les entreprises, une question de souveraineté et de sécurité pour le gouvernement, un territoire de chasse et de déplacement pour les Inuits, un milieu fragile pour les scientifiques."}],
+  disc:"Faudrait-il encourager ou limiter le passage des navires dans l'Arctique? Donne un argument pour chaque groupe.",
+  src:[["NASA, Arctic Sea Ice Minimum","https://climate.nasa.gov/vsoverlay-arctic-sea-ice"]]},
+
+ {t:"Les crues de la rivière des Outaouais",th:"Hydrographie et risques naturels",c:["ON","QC"],L:1,
+  intro:"Printemps 2017, puis printemps 2019 : la rivière des Outaouais déborde à Ottawa et à Gatineau. Des quartiers entiers sont inondés. La ville te demande de l'aider à préparer les prochains printemps.",
+  steps:[
+   {k:"LOC",map:["ON","QC"],q:"La rivière des Outaouais sépare deux provinces. Clique sur l'une d'elles.",e:"La rivière des Outaouais forme une grande partie de la frontière entre l'Ontario et le Québec. Ottawa est sur la rive ontarienne, Gatineau sur la rive québécoise."},
+   {k:"IS",q:"Pourquoi les quartiers au bord de la rivière sont-ils les plus touchés?",a:"Ils sont construits dans la plaine inondable, des terres basses tout près de la rivière",o:["Ils sont plus hauts que le reste de la ville","Ils sont loin de l'eau","Il n'y pleut jamais"],
+    e:"La plaine inondable est la zone basse qu'une rivière recouvre lors de ses crues. Les maisons qui s'y trouvent sont les premières inondées."},
+   {k:"CT",q:"Comment la crue de 2019 se compare-t-elle à celle de 2017?",a:"Elle a été encore plus forte : des records ont été battus à plusieurs endroits",o:["Il n'y a pas eu de crue en 2019","La rivière s'est asséchée en 2019","La crue de 2019 était dix fois plus petite"],
+    e:"En 2019, la rivière a dépassé les niveaux de 2017 à plusieurs endroits, notamment à Britannia, à Ottawa. Deux grandes crues en trois ans : un signal qu'il faut mieux se préparer."},
+   {k:"IR",q:"Qu'est-ce qui fait monter la rivière au printemps?",a:"La fonte de la neige accumulée pendant l'hiver, combinée à de fortes pluies",o:["Les marées de l'océan Pacifique","L'activité des volcans","Les feux de forêt de l'été"],
+    e:"Au printemps, la neige fond dans tout le bassin versant de la rivière. Si de fortes pluies s'ajoutent, les affluents débordent et le niveau de la rivière monte rapidement."},
+   {k:"PG",q:"Quelle question aide le mieux à tenir compte de plusieurs points de vue avant de reconstruire?",a:"Quels effets aurait chaque solution sur les familles, sur les coûts pour la ville et sur l'environnement de la rivière?",o:["Combien coûte le plus gros bateau?","Quelle couleur donner aux nouvelles maisons?","Qui possède le plus grand terrain?"],
+    e:"Reconstruire, surélever les maisons, bâtir des digues ou rendre certains terrains à la rivière : chaque solution a des effets sociaux, économiques et environnementaux différents selon les groupes."}],
+  disc:"Y a-t-il une rivière ou un lac près de ton école? Que se passerait-il s'il débordait?",
+  src:[["Commission de planification de la régularisation de la rivière des Outaouais","https://ottawariver.ca/wp-content/uploads/2020/02/CRRO-2019-04-25-CommuniqueDePresse.pdf"],["CBC News","https://www.cbc.ca/1.5114448"]]},
+
+ {t:"Manger au Nunavut",th:"Établissements humains",c:["NU"],L:1,
+  intro:"À Iqaluit et dans les autres communautés du Nunavut, l'épicerie coûte beaucoup plus cher que dans le Sud. Tu dois comprendre pourquoi et proposer des solutions.",
+  steps:[
+   {k:"LOC",map:["NU"],q:"Clique sur le Nunavut.",e:"Le Nunavut, dans l'Arctique, compte environ 37 000 habitants répartis dans de petites communautés éloignées les unes des autres."},
+   {k:"IS",q:"Pourquoi les aliments coûtent-ils si cher au Nunavut?",a:"Aucune route ne relie le Nunavut au Sud : les aliments arrivent par avion, ou par bateau l'été",o:["Il est interdit de vendre des fruits au Nunavut","Les magasins sont fermés tout l'hiver","Les aliments arrivent tous d'Europe par train"],
+    e:"Les communautés du Nunavut ne sont pas reliées au réseau routier du Canada. Le transport par avion, toute l'année, ou par bateau, l'été, coûte cher."},
+   {k:"CT",q:"Quelle régularité observe-t-on dans les communautés du Nord?",a:"Plus une communauté est éloignée et isolée, plus les aliments y coûtent cher",o:["Les aliments coûtent moins cher plus on va au nord","Les prix sont les mêmes partout au Canada","Les prix baissent l'hiver quand il fait froid"],
+    e:"Dans le Nord, les communautés les plus éloignées paient souvent plus cher, avec moins de choix et des produits moins frais, à cause des distances et du transport."},
+   {k:"IR",q:"Depuis 2011, le programme Nutrition Nord Canada verse une aide aux détaillants du Nord. Quel lien cherche-t-on à créer?",a:"Faire baisser le prix des aliments sains et périssables pour la santé des familles",o:["Faire augmenter le prix des aliments","Remplacer les avions par des trains","Interdire la chasse"],
+    e:"Nutrition Nord Canada, lancé en avril 2011, aide à réduire le prix des aliments nutritifs périssables, comme les fruits, les légumes et le lait, dans les communautés isolées."},
+   {k:"PG",q:"Quelle solution tient compte de la perspective des Inuits?",a:"Soutenir aussi les aliments traditionnels, comme l'omble, le phoque ou le caribou, et la chasse",o:["Interdire les aliments traditionnels","Tout faire venir du Sud seulement","Fermer les épiceries"],
+    e:"Les aliments traditionnels (« country food ») sont importants pour la santé et la culture inuites. Nutrition Nord Canada aide aussi à transporter des aliments traditionnels vers les épiceries du Nord."}],
+  disc:"Compare le prix d'un panier d'épicerie chez toi et dans le Nord. Qu'est-ce qui explique la différence?",
+  src:[["Gouvernement du Canada, Nutrition Nord Canada","https://www.canada.ca/fr/nouvelles/archive/2014/11/document-information-financement-programme-nutrition-nord-canada.html"]]},
+
+ {t:"Inondations dans la vallée du Fraser",th:"Hydrographie et risques naturels",c:["BC"],L:2,
+  intro:"Novembre 2021. Une rivière atmosphérique déverse plus de 500 mm de pluie sur la vallée du Fraser, en Colombie-Britannique. Des digues cèdent et la prairie Sumas, près d'Abbotsford, est inondée. Tu conseilles la région pour la reconstruction.",
+  steps:[
+   {k:"LOC",map:["BC"],q:"Clique sur la province où coule le fleuve Fraser.",e:"Le fleuve Fraser traverse la Colombie-Britannique et se jette dans l'océan Pacifique près de Vancouver."},
+   {k:"IS",q:"Pourquoi la prairie Sumas a-t-elle été si gravement inondée?",a:"C'est une plaine basse et plate, à l'emplacement d'un ancien lac asséché il y a environ 100 ans",o:["Elle se trouve au sommet d'une montagne","Elle est très loin de toute rivière","Elle est protégée par la mer"],
+    e:"Il y a environ 100 ans, des colons ont asséché le lac Sumas, où vivait le peuple Semá:th, pour en faire des terres agricoles. En 2021, l'eau a recouvert presque exactement l'ancien lac."},
+   {k:"CT",q:"Selon les scientifiques, comment les rivières atmosphériques intenses pourraient-elles évoluer avec le réchauffement climatique?",a:"Elles pourraient devenir plus fréquentes",o:["Elles vont disparaître complètement","Elles arrivent seulement en juillet","Elles touchent seulement l'Arctique"],
+    e:"Les modèles climatiques indiquent que ces épisodes de pluie extrême pourraient devenir plus fréquents, même si on ne peut pas prévoir exactement quand le prochain arrivera."},
+   {k:"IR",q:"Quelle conséquence montre un lien entre l'inondation et l'économie?",a:"Plus de 600 000 animaux de ferme sont morts et des routes et voies ferrées ont été coupées",o:["Le prix de l'essence a baissé partout au Canada","Les fermes n'ont subi aucun effet","La neige a fondu plus lentement"],
+    e:"La vallée du Fraser fournit une grande partie de la production agricole de la province. Les pertes animales et la fermeture de routes et de voies ferrées ont touché les fermes, le transport et l'approvisionnement."},
+   {k:"PG",q:"Faut-il reconstruire les fermes au même endroit? Qui faut-il consulter?",a:"Les agriculteurs, la Nation Semá:th, la ville d'Abbotsford et les scientifiques, car chacun voit ce territoire différemment",o:["Seulement les agriculteurs","Seulement les touristes","Personne, il faut décider vite"],
+    e:"Pour les agriculteurs, ce sont des terres et un gagne-pain. Pour le peuple Semá:th, c'est un lac ancestral. Pour la ville, ce sont des digues à rehausser. Pour les scientifiques, c'est une zone à risque."}],
+  disc:"Est-il préférable de rehausser les digues ou de laisser une partie de l'ancien lac revenir? Défends ton choix.",
+  src:[["University of the Fraser Valley","https://libguides.ufv.ca/sumas_prairie_flooding"],["Gouvernement de la C.-B.","https://www2.gov.bc.ca/assets/gov/public-safety-and-emergency-services/emergency-preparedness-response-recovery/embc/reports/abbotsford-community_summary.pdf"]]},
+
+ {t:"La morue de Terre-Neuve",th:"Ressources naturelles",c:["NL"],L:2,
+  intro:"2 juillet 1992 : le gouvernement fédéral interdit la pêche à la morue du Nord au large de Terre-Neuve-et-Labrador. Une pêche vieille de près de 500 ans s'arrête. Tu enquêtes pour comprendre ce qui s'est passé.",
+  steps:[
+   {k:"LOC",map:["NL"],q:"Clique sur la province touchée par le moratoire sur la morue.",e:"Terre-Neuve-et-Labrador est la province la plus à l'est du Canada. Les Grands Bancs se trouvent au large de l'île de Terre-Neuve."},
+   {k:"IS",q:"Pourquoi les Grands Bancs de Terre-Neuve étaient-ils si riches en poissons?",a:"Ce sont des eaux peu profondes où le courant froid du Labrador rencontre le Gulf Stream, ce qui nourrit beaucoup de plancton",o:["Ce sont des eaux tropicales très chaudes","C'est un grand lac d'eau douce","Il n'y a jamais de courant"],
+    e:"Sur les Grands Bancs, les eaux sont peu profondes et la rencontre de courants froids et chauds favorise le plancton, la base de la chaîne alimentaire des poissons."},
+   {k:"CT",q:"Entre 1962 et 1992, comment les stocks de morue du Nord ont-ils évolué?",a:"Ils ont chuté d'environ 93 %",o:["Ils ont doublé","Ils sont restés stables","Ils ont baissé d'environ 10 %"],
+    e:"Selon le Musée canadien de l'histoire, les stocks de morue du Nord ont chuté d'environ 93 % entre 1962 et 1992."},
+   {k:"IR",q:"Quel enchaînement explique l'effondrement?",a:"De grands chalutiers-usines, puis la surpêche, puis trop peu de morues adultes pour se reproduire",o:["Plus de glace, puis plus de morues, puis l'effondrement","La baisse des prix, puis l'arrêt de la pêche, puis l'effondrement","Des eaux trop douces, puis la disparition du plancton, puis l'effondrement"],
+    e:"Dès les années 1950 et 1960, d'immenses chalutiers-usines ont pêché beaucoup plus de morues que l'espèce pouvait en remplacer. En 1992, les morues adultes capables de se reproduire étaient devenues très rares."},
+   {k:"PG",q:"Le moratoire protégeait la morue (point de vue environnemental). Quel a été son effet du point de vue social et économique?",a:"Environ 30 000 personnes ont perdu leur emploi, surtout dans de petits villages côtiers",o:["Les villages de pêche se sont agrandis","Personne n'a perdu son emploi","Tous les pêcheurs ont déménagé dans l'Arctique"],
+    e:"Ce fut la plus grande fermeture industrielle de l'histoire du Canada. La pêche s'est ensuite tournée vers les crustacés, comme le crabe et la crevette. En 2024, le gouvernement a annoncé le retour d'une pêche commerciale de la morue."}],
+  disc:"Comment éviter qu'une ressource renouvelable, comme le poisson ou la forêt, s'épuise? Propose une règle.",
+  src:[["L'Encyclopédie canadienne","https://thecanadianencyclopedia.ca/fr/article/le-moratoire-sur-la-morue-de-1992"],["Musée canadien de l'histoire","https://www.historymuseum.ca/blog/?p=11857"],["CBC News","https://www.cbc.ca/1.6506628"]]},
+
+ {t:"La Voie maritime du Saint-Laurent",th:"Activités économiques",c:["QC","ON"],L:2,
+  intro:"Des navires venus de l'océan remontent le Saint-Laurent jusqu'aux Grands Lacs. Tu dois expliquer le rôle de la Voie maritime à une délégation étrangère.",
+  steps:[
+   {k:"LOC",map:["QC","ON"],q:"La Voie maritime relie Montréal au lac Ontario. Clique sur l'une des deux provinces qu'elle traverse.",e:"Le tronçon de la Voie maritime entre Montréal et le lac Ontario touche le Québec et l'Ontario, et longe la frontière avec les États-Unis."},
+   {k:"IS",q:"Pourquoi la Voie maritime du Saint-Laurent est-elle si importante?",a:"Elle permet aux navires de l'océan Atlantique de se rendre jusqu'aux Grands Lacs, au cœur du continent",o:["Elle relie le Canada à l'Australie","Elle relie Vancouver à Calgary","C'est une autoroute pour les camions"],
+    e:"Inaugurée en 1959, la Voie maritime est un réseau d'écluses et de canaux qui relie l'Atlantique aux Grands Lacs. Elle sert surtout à transporter du grain, du minerai de fer et d'autres marchandises."},
+   {k:"CT",q:"La Voie maritime est ouverte environ de la fin mars à la fin décembre. Pourquoi ce rythme revient-il chaque année?",a:"En hiver, la glace empêche la navigation dans les écluses et les canaux",o:["Les navires sont trop chauds en hiver","Les marins sont en vacances l'hiver","L'eau du fleuve disparaît en janvier"],
+    e:"C'est une constante saisonnière : chaque hiver, le froid et la glace interrompent la navigation, qui reprend au printemps."},
+   {k:"IR",q:"Quel problème environnemental est lié à la Voie maritime?",a:"Des espèces envahissantes, comme la moule zébrée, sont arrivées dans l'eau de ballast des navires",o:["Les Grands Lacs sont devenus salés","Le fleuve a changé de direction","Les écluses ont fait disparaître la neige"],
+    e:"Les navires océaniques ont longtemps vidé dans les Grands Lacs l'eau de ballast prise dans d'autres ports du monde. Des espèces envahissantes, de la moule zébrée au gaspareau, sont arrivées ainsi."},
+   {k:"PG",q:"Pour les entreprises, la Voie maritime est une route commerciale. Quel autre point de vue faut-il aussi considérer?",a:"Celui des communautés riveraines, comme la communauté mohawk de Kahnawake, qui a perdu des terres et son accès au fleuve lors de la construction",o:["Aucun autre point de vue n'existe","Seulement celui des touristes","Seulement celui des États-Unis"],
+    e:"Lors de la construction (1954-1959), Kahnawake a perdu environ 1 262 acres et son accès direct au fleuve. Des centaines de maisons ont aussi été déménagées dans des villages de l'Ontario. Plusieurs y voient l'un des événements les plus marquants de leur histoire."}],
+  disc:"Un grand projet peut être utile pour tout un pays et difficile pour une communauté. Comment trouver un équilibre?",
+  src:[["L'Encyclopédie canadienne","https://thecanadianencyclopedia.ca/fr/article/voie-maritime-du-saint-laurent"],["APTN News","https://aptnnews.ca/?p=231385"]]},
+
+ {t:"L'électricité de l'Ontario",th:"Énergie",c:["ON"],L:2,
+  intro:"La demande d'électricité de l'Ontario augmente. Le gouvernement te demande de l'aider à comprendre d'où vient l'électricité et où produire celle de demain.",
+  steps:[
+   {k:"LOC",map:["ON"],q:"Clique sur l'Ontario.",e:"L'Ontario est la province la plus peuplée du Canada. Elle produit une grande partie de l'électricité du pays."},
+   {k:"IS",q:"Pourquoi construit-on des centrales hydroélectriques à des endroits comme les chutes Niagara?",a:"Parce que l'eau qui tombe d'une grande hauteur, en grande quantité, fait tourner des turbines",o:["Parce qu'il y fait toujours soleil","Parce qu'il y a du pétrole sous les chutes","Parce que l'eau y est salée"],
+    e:"Une centrale hydroélectrique a besoin d'une rivière avec beaucoup d'eau et une forte dénivellation. La géographie décide donc où elle peut être construite."},
+   {k:"CT",q:"Quelle est la principale source d'électricité de l'Ontario?",a:"Le nucléaire, avec près de la moitié de la production",o:["Le charbon","Le solaire","Le pétrole"],
+    e:"En 2025, l'électricité de l'Ontario venait d'environ 46 % du nucléaire, 23 % de l'hydroélectricité, 19 % du gaz naturel et 9 % de l'éolien. L'Ontario n'utilise plus de charbon pour produire son électricité."},
+   {k:"IR",q:"Pourquoi l'Ontario utilise-t-il davantage de gaz naturel pendant la remise à neuf de ses centrales nucléaires?",a:"Pour remplacer l'électricité des réacteurs arrêtés pendant les travaux",o:["Parce que le gaz naturel ne produit aucune émission","Parce que les réacteurs fonctionnent au gaz","Parce que l'hiver arrête les barrages"],
+    e:"Quand des réacteurs sont arrêtés pour être remis à neuf, il faut produire l'électricité autrement. Le gouvernement de l'Ontario prévoit que la demande pourrait augmenter de 75 % d'ici 2050."},
+   {k:"PG",q:"On propose un parc éolien près d'un village. Quelle phrase décrit le mieux les différents points de vue?",a:"Des propriétaires y voient des revenus, des voisins craignent le bruit et le paysage, et des écologistes veulent protéger les oiseaux",o:["Tout le monde est toujours d'accord","Seul le prix de l'électricité compte","Les éoliennes n'ont aucun effet sur personne"],
+    e:"Une même installation peut être vue comme une source d'énergie propre, une occasion économique, un changement de paysage ou un risque pour la faune, selon le groupe."}],
+  disc:"Si tu devais choisir l'endroit du prochain parc éolien ou solaire de l'Ontario, quels critères utiliserais-tu?",
+  src:[["Hydro Ottawa, données de 2025","https://hydroottawa.com/sites/default/files/2026-07/HOL-Supply-Mix_2025-data_FR.pdf"],["Gouvernement de l'Ontario","https://www.ontario.ca/fr/page/lavenir-energetique-abordable-de-lontario-le-besoin-pressant-en-energie"]]},
+
+ {t:"Le Cercle de feu",th:"Ressources naturelles",c:["ON"],L:3,
+  intro:"Dans le Grand Nord de l'Ontario, les basses terres de la baie James cachent le Cercle de feu, une région riche en minéraux critiques. Aucune route praticable toute l'année ne s'y rend. Faut-il construire des routes et des mines?",
+  steps:[
+   {k:"LOC",map:["ON"],q:"Clique sur la province où se trouve le Cercle de feu.",e:"Le Cercle de feu se trouve dans le Nord de l'Ontario, dans les basses terres de la baie James, au nord-est de Thunder Bay."},
+   {k:"IS",q:"Pourquoi le Cercle de feu est-il considéré comme une région si importante?",a:"Il contient des minéraux critiques, comme la chromite et le nickel, recherchés pour l'acier et les batteries",o:["Il possède les plus grandes plages du Canada","C'est la région la plus peuplée de l'Ontario","C'est là que se trouve la capitale de l'Ontario"],
+    e:"Le gouvernement de l'Ontario décrit le Cercle de feu comme une région riche en minéraux critiques, utiles notamment pour l'acier inoxydable et les batteries de véhicules électriques."},
+   {k:"CT",q:"Plusieurs communautés de la région dépendent de routes d'hiver construites sur la glace. Quelle tendance complique leur vie?",a:"Avec le réchauffement, la saison des routes d'hiver devient plus courte",o:["Les hivers deviennent plus longs chaque année","Les routes d'hiver sont ouvertes toute l'année","Il y a de plus en plus de glace"],
+    e:"Selon la Nation Nishnawbe Aski, la saison des routes d'hiver est passée d'environ 77 jours en moyenne à 28 jours ou moins à certains endroits. C'est pourquoi des communautés demandent des routes praticables toute l'année."},
+   {k:"IR",q:"Quel lien existe entre une route, la mine et l'environnement?",a:"Une route ouvrirait l'accès aux minéraux et aux services, mais pourrait perturber les tourbières qui stockent beaucoup de carbone",o:["Une route n'a aucun effet sur la nature","Les tourbières produisent du pétrole","Une mine ferait baisser le niveau de la mer"],
+    e:"Les basses terres de la baie James sont couvertes de tourbières qui emprisonnent de grandes quantités de carbone. Une route et des mines apporteraient des emplois et des services, mais transformeraient aussi ce milieu."},
+   {k:"PG",q:"Les Premières Nations de Marten Falls et de Webequie appuient la construction de routes, alors que d'autres s'opposent aux grandes mines. Que montre cette situation?",a:"Un même territoire peut avoir une signification différente : accès et emplois pour certains, protection du territoire pour d'autres",o:["Toutes les Premières Nations ont exactement le même avis","Seul l'avis du gouvernement compte","Personne ne vit dans la région"],
+    e:"Marten Falls et Webequie mènent les évaluations environnementales des routes proposées, pour réduire leur isolement et créer des occasions économiques. D'autres communautés s'opposent à l'exploitation minière à grande échelle. Les deux points de vue existent."}],
+  disc:"Qui devrait avoir le dernier mot sur un projet minier situé sur un territoire autochtone? Justifie ta réponse.",
+  src:[["Gouvernement de l'Ontario","https://www.ontario.ca/fr/page/le-cercle-de-feu-de-lontario"],["L'Encyclopédie canadienne","https://thecanadianencyclopedia.ca/en/article/ontario-s-ring-of-fire"],["MétéoMédia (The Weather Network)","https://www.theweathernetwork.com/en/news/climate/impacts/climate-change-threatens-winter-roads-connecting-northern-ontario-communities"]]},
+
+ {t:"La Ceinture de verdure de l'Ontario",th:"Établissements humains",c:["ON"],L:3,
+  intro:"La région du Grand Toronto grandit vite et manque de logements. Autour, la Ceinture de verdure protège des terres agricoles, des forêts et des milieux humides. En 2022, l'Ontario en a retiré environ 7 400 acres pour construire des logements, puis a annulé cette décision en 2023.",
+  steps:[
+   {k:"LOC",map:["ON"],q:"Clique sur la province où se trouve la Ceinture de verdure.",e:"La Ceinture de verdure entoure la région du Grand Toronto et du Golden Horseshoe, dans le Sud de l'Ontario."},
+   {k:"IS",q:"Pourquoi les terres de la Ceinture de verdure sont-elles si importantes?",a:"Elles protègent des terres agricoles, des forêts et des milieux humides juste à côté de la région la plus peuplée du Canada",o:["Ce sont des terres désertiques sans valeur","Elles contiennent les principaux gisements de pétrole du pays","Elles sont situées dans l'Arctique"],
+    e:"La situation de la Ceinture de verdure, collée à une très grande région urbaine, la rend précieuse pour l'agriculture et la nature, et aussi très convoitée pour construire."},
+   {k:"CT",q:"Quelle tendance met de la pression sur la Ceinture de verdure?",a:"La croissance rapide de la population de la région de Toronto et le besoin de logements",o:["La baisse de la population de Toronto","La disparition des voitures","Le refroidissement du climat"],
+    e:"Plus une région urbaine grandit, plus elle a besoin de logements, ce qui pousse l'urbanisation vers les terres agricoles et naturelles qui l'entourent : c'est l'étalement urbain."},
+   {k:"IR",q:"Selon la vérificatrice générale de l'Ontario (2023), qu'est-ce que le gouvernement n'avait pas pris en compte en retirant ces terres?",a:"Les répercussions sur l'environnement et l'agriculture",o:["Le prix des billets d'autobus","La météo du lendemain","Le nombre d'écoles en Alberta"],
+    e:"La vérificatrice générale a conclu que les risques et les répercussions environnementaux et agricoles n'avaient pas été pris en compte. Les urbanistes des régions touchées ont aussi indiqué que ces terres n'étaient pas nécessaires pour atteindre les objectifs de logement."},
+   {k:"PG",q:"Quelle phrase décrit le mieux les points de vue sur la Ceinture de verdure?",a:"Des agriculteurs et des écologistes veulent la protéger, des promoteurs veulent y construire, et des familles cherchent un logement abordable",o:["Tout le monde veut y construire des tours","Personne ne s'intéresse à ces terres","Seuls les touristes ont un avis"],
+    e:"Selon la vérificatrice générale, 92 % des terres retirées étaient liées à cinq sites appartenant à trois promoteurs. La loi adoptée à la fin de 2023 a remis ces terres dans la Ceinture de verdure."}],
+  disc:"Où faudrait-il construire les nouveaux logements : en hauteur dans la ville, ou sur des terres agricoles? Compare les effets.",
+  src:[["Bureau de la vérificatrice générale de l'Ontario","https://www.auditor.on.ca/fr/content-fr/specialreports/specialreports/Greenbelt_fr.pdf"],["Gouvernement de l'Ontario, Loi de 2023","https://www.ontario.ca/lois/loi/s23022"]]}
+];
+const CQ=[
+ {k:"IS",q:"« Pourquoi Montréal s'est-elle développée sur une île, à l'endroit où le Saint-Laurent devient difficile à naviguer? »",e:"On cherche ce qui rend cet emplacement précis important : c'est l'importance spatiale."},
+ {k:"IS",q:"« Pourquoi construire le nouvel hôpital près de l'autoroute plutôt qu'au bout d'un chemin de terre? »",e:"On compare des emplacements et on cherche le meilleur endroit : c'est l'importance spatiale."},
+ {k:"IS",q:"« Pourquoi Churchill, au Manitoba, est-elle un lieu unique pour observer les ours polaires? »",e:"On cherche ce qui rend ce lieu spécial : c'est l'importance spatiale."},
+ {k:"IS",q:"« Pourquoi Ottawa a-t-elle été choisie comme capitale du Canada? »",e:"On s'intéresse à la situation d'un lieu et à ce qui le rend important : c'est l'importance spatiale."},
+ {k:"CT",q:"« Comment la population des villes canadiennes a-t-elle changé depuis 100 ans? »",e:"On observe un changement dans le temps : ce sont les constantes et tendances."},
+ {k:"CT",q:"« La glace de mer de l'Arctique est-elle plus petite chaque décennie? »",e:"On cherche une tendance dans le temps : ce sont les constantes et tendances."},
+ {k:"CT",q:"« Pourquoi la plupart des grandes villes canadiennes sont-elles situées dans le sud du pays? »",e:"On cherche une régularité dans la répartition des villes : ce sont les constantes et tendances."},
+ {k:"CT",q:"« Le nombre de journées très chaudes à Ottawa augmente-t-il d'une année à l'autre? »",e:"On mesure une évolution dans le temps : ce sont les constantes et tendances."},
+ {k:"IR",q:"« Comment un barrage change-t-il la vie des poissons et des communautés en aval? »",e:"On relie un aménagement humain à ses effets sur la nature et les gens : ce sont les interrelations."},
+ {k:"IR",q:"« Comment la fonte du pergélisol abîme-t-elle les routes et les maisons du Nord? »",e:"On relie un phénomène naturel à ses conséquences sur les infrastructures : ce sont les interrelations."},
+ {k:"IR",q:"« Comment le climat des Prairies influence-t-il les cultures qu'on y fait pousser? »",e:"On cherche le lien entre le milieu naturel et une activité humaine : ce sont les interrelations."},
+ {k:"IR",q:"« Quel est le lien entre la forêt boréale et l'industrie du papier au Québec? »",e:"On relie une ressource naturelle à une activité économique : ce sont les interrelations."},
+ {k:"PG",q:"« Comment une Première Nation, une compagnie minière et un groupe environnemental voient-ils un projet de mine? »",e:"On compare les points de vue de plusieurs groupes : c'est la perspective géographique."},
+ {k:"PG",q:"« Que représente une rivière pour un pêcheur, un kayakiste et une centrale électrique? »",e:"Un même lieu a un sens différent selon les groupes : c'est la perspective géographique."},
+ {k:"PG",q:"« Qui serait avantagé et qui serait désavantagé si on agrandissait l'aéroport? »",e:"On examine les effets sociaux, économiques et environnementaux sur différents groupes : c'est la perspective géographique."},
+ {k:"PG",q:"« Pourquoi un parc national est-il vu différemment par les touristes et par les gens qui vivent tout près? »",e:"On compare des points de vue sur un même lieu : c'est la perspective géographique."}
+];
+const CK=["IS","CT","IR","PG"];
+const cbadge=k=>`<span class="badge" style="background:${CONC[k].col}">${esc(CONC[k].n)}</span>`;
+function buildF(it){
+  if(it.cq!==undefined){
+    const x=CQ[it.cq];
+    return {c:null,both:null,spec:{kind:"choice",tries:S.level===1?3:2,pts:S.level===1?[10,6,3]:[10,5],answer:CONC[x.k].n,opts:CK.map(k=>CONC[k].n),
+      html:`<span class="badge" style="background:#d9c2ff">Reconnais le concept</span><p class="q">Quel concept de la pensée géographique cette question mobilise-t-elle?</p><p class="fq">${esc(x.q)}</p>`,
+      wrong:a=>{const k=CK.find(k=>up(CONC[k].n)===a); return k?`${CONC[k].n}, c'est : ${lc(CONC[k].q)}`:"";},help:"",cexp:`${x.e} ${CONC[x.k].d}`}};
+  }
+  const m=MISSIONS[it.m], s=m.steps[it.k], n=m.steps.length, C=CONC[s.k];
+  const head=`<span class="badge" style="background:${C.col}">${esc(C.n)}</span><span class="mut fstep">Étape ${it.k+1} sur ${n}</span>`
+    + (it.k===0?`<div class="brief"><b>Mission : ${esc(m.t)}</b><p>${esc(m.intro)}</p></div>`:`<p class="mut fm">Mission : ${esc(m.t)}</p>`)
+    + (s.k!=="LOC"?`<p class="cq">${esc(C.q)}</p>`:"")+`<p class="q">${esc(s.q)}</p>`;
+  if(s.map) return {c:s.map[0],both:null,spec:{kind:"map",accept:s.map,tries:3,pts:[10,6,3],regionAt:S.level===1?1:2,
+    html:head+`<p class="mut">${s.map.length>1?"Plusieurs réponses sont possibles : une seule suffit!":"Clique sur la carte."}</p>`,cexp:s.e,alabel:list(s.map.map(A))}};
+  return {c:m.c[0],both:m.c,spec:{kind:"choice",tries:S.level===1?3:2,pts:S.level===1?[10,6,3]:[10,5],answer:s.a,opts:shuffle([s.a,...s.o]),
+    html:head,wrong:()=>"Ce n'est pas la meilleure réponse.",help:`Pense au concept : ${lc(C.q)}`,cexp:s.e}};
+}
+function catF(){
+  S.cat="F"; G=null; showWorld(false); zoomOut(); clearMap();
+  const ms=MISSIONS.map((m,i)=>[m,i]).filter(([m])=>m.L<=S.level);
+  $("#progress").textContent="Catégorie E · Missions géographiques";
+  panel.innerHTML=`${backBtn()}<h2>E · Missions géographiques</h2>
+    <p>Résous de vrais problèmes du territoire canadien.</p>
+    <h3>Choisis une mission</h3>
+    <div class="missions">${ms.map(([m,i])=>`<button class="mission" data-m="${i}"><b>${esc(m.t)}</b><small>${esc(m.th)} · ${esc(list(m.c.map(c=>P[c].n)))}</small></button>`).join("")}</div>
+    ${S.level<3?`<p class="mut" style="font-size:14px">${MISSIONS.length-ms.length} autre${MISSIONS.length-ms.length>1?"s":""} mission${MISSIONS.length-ms.length>1?"s":""} au niveau ${S.level+1}${S.level===1?" et 3":""}.</p>`:""}
+    <div class="modes"><button class="mode" id="fsurp"><b>Mission surprise</b><small>Une mission au hasard parmi celles de ton niveau.</small></button><button class="mode" id="fconc"><b>Reconnais le concept</b><small>Associe chaque question au bon concept de la pensée géographique.</small></button></div>
+    <div id="opts" data-noq="1"></div>`;
+  $("#backCat").onclick=home; drawOpts(false);
+  const go=i=>{S.mi=i; start("mission")};
+  panel.querySelectorAll(".mission").forEach(b=>{ b.onclick=()=>go(+b.dataset.m); const m=MISSIONS[+b.dataset.m]; b.onmouseenter=()=>{unpaint(); m.c.forEach(c=>pathOf(c).classList.add("sel"))}; b.onmouseleave=()=>m.c.forEach(c=>pathOf(c).classList.remove("sel")); });
+  $("#fsurp").onclick=()=>go(pick(ms)[1]);
+  $("#fconc").onclick=()=>start("fconc");
+}
+function fReport(){
+  const m=MISSIONS[S.mi];
+  return `<div class="learn freport"><h4>Rapport de mission : ${esc(m.t)}</h4>
+    <ul>${m.steps.filter(s=>s.k!=="LOC").map(s=>`<li>${cbadge(s.k)}${esc(s.a)}.</li>`).join("")}</ul>
+    <p><b>À discuter en classe :</b> ${esc(m.disc)}</p>
+    <p class="mut" style="font-size:14px">Sources : ${m.src.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</p></div>`;
 }
 
 /* ---------- thèmes géographiques (Canada) ---------- */
@@ -1221,8 +1461,8 @@ function buildE(i){
 }
 function catE(){
   S.cat="E"; G=null; zoomOut(); clearMap(); showWorld(true); wClear();
-  $("#progress").textContent="Catégorie E · Le savais-tu? 2026";
-  panel.innerHTML=`${backBtn()}<h2>E · Le savais-tu? 2026</h2>
+  $("#progress").textContent="Catégorie F · Le savais-tu? 2026";
+  panel.innerHTML=`${backBtn()}<h2>F · Le savais-tu? 2026</h2>
     <p>Ce qui s'est passé en 2026 en géographie, au Canada et dans le monde : climat, risques naturels, population, environnement, grands événements. Chaque fait vient d'une source fiable, indiquée sous la réponse.</p>
     <div class="modes"><button class="mode" id="etl"><b>Ligne du temps 2026</b><small>Les faits de l'année, mois par mois, avec leurs sources.</small></button><button class="mode" aria-pressed="true"><b>Quiz 2026</b><small>${E26.length} questions sur l'actualité géographique.</small></button></div>
     <div id="opts"></div><button class="primary" id="go" style="width:100%;font-size:21px;margin-top:8px">Lancer le quiz 2026</button>`;
@@ -1230,8 +1470,8 @@ function catE(){
 }
 function eTimeline(){
   S.cat="E"; G=null; showWorld(true); wClear();
-  $("#progress").textContent="E · Ligne du temps 2026";
-  panel.innerHTML=`<button class="back" id="backE">← Catégorie E</button><h2>Ligne du temps 2026</h2><p class="mut">Clique sur un fait pour le situer sur la carte.</p>
+  $("#progress").textContent="F · Ligne du temps 2026";
+  panel.innerHTML=`<button class="back" id="backE">← Catégorie F</button><h2>Ligne du temps 2026</h2><p class="mut">Clique sur un fait pour le situer sur la carte.</p>
     <ol class="tl">${E26.map((f,i)=>`<li><button data-e="${i}"><span class="mo">${esc(f.mo)}</span><b>${esc(f.t)}</b><span class="th">${esc(f.th)}</span></button><div class="tx" hidden><p>${esc(f.e)}</p><p class="mut">Source : <a href="${esc(f.src[1])}" target="_blank" rel="noopener">${esc(f.src[0])}</a></p></div></li>`).join("")}</ol>`;
   $("#backE").onclick=catE;
   panel.querySelectorAll(".tl button").forEach(b=>b.onclick=()=>{ const i=+b.dataset.e, li=b.parentElement, tx=li.querySelector(".tx"), open=tx.hidden;
@@ -1318,6 +1558,7 @@ document.addEventListener("keydown",e=>{
   else if(G&&G.done&&!G.over&&e.key==="Enter"){ e.preventDefault(); next() }
 });
 $("#homeBtn").onclick=home;
+  { const lg=$("#logo"), goHome=()=>{ home(); window.scrollTo({top:0,behavior:"smooth"}) }; lg.onclick=goHome; document.querySelector("header .leaf").onclick=goHome; lg.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); goHome() } }; }
 $("#soundBtn").onclick=()=>{S.sound=!S.sound;$("#soundBtn").textContent="Son : "+(S.sound?"activé":"coupé");$("#soundBtn").setAttribute("aria-pressed",S.sound)};
 $("#fsBtn").onclick=()=>{ try{ const d=document; if(d.fullscreenElement) d.exitFullscreen(); else d.documentElement.requestFullscreen().catch(()=>{}) }catch(e){} };
 
